@@ -17,9 +17,9 @@ class TransactionLogger implements ServiceInterface {
     const LOGNAME = 'ftp';
     const LINEPREFIX = '**';
 
-    protected Logger $log;
-    protected CommandCall $input;
-    protected bool $isOpen = false;
+    protected $log;
+    protected $input;
+    protected $isOpen = false;
 
 /* =============================================================
     Setters
