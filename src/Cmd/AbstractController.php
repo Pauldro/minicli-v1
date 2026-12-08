@@ -73,7 +73,11 @@ abstract class AbstractController extends CommandController {
 	protected function init() : bool
 	{
 		$this->initEnvTimeZone();
-		
+		$this->initDebug();
+
+        if ($this->initIniDebug() === false) {
+            return false;
+        }
 		if ($this->initRequiredEnvVars() === false) {
 			return false;
 		}
@@ -94,6 +98,35 @@ abstract class AbstractController extends CommandController {
 		$abbr = timezone_name_from_abbr($sysTZ);
 		return date_default_timezone_set($abbr);
 	}
+
+	
+    protected function initDebug(): bool
+    {
+        if ($this->input->hasFlag('--debug')) {
+            if (EnvVars::getBool('APP.DEBUG') === false) {
+                putenv('APP.DEBUG=true');
+                $_ENV['APP.DEBUG'] = 'true';
+            }
+            $this->config->debug = true;
+        }
+        return true;
+    }
+
+    /**
+     * Initialize php error logging, display of errors
+     */
+    protected function initIniDebug(): bool
+    {
+        ini_set('display_errors', 'On');
+        
+        if ($this->app->config->debug === false && $this->input->hasFlag('--debug') === false) {
+            ini_set('display_errors', 'Off');
+        }
+
+        ini_set('log_errors', 'On');
+        ini_set('error_log', $this->app->log_dir . '/php-errors.log');
+        return true;
+    }
 
 	protected function initRequiredEnvVars() : bool 
 	{
