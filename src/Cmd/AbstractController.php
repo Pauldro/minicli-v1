@@ -107,7 +107,7 @@ abstract class AbstractController extends CommandController {
                 putenv('APP.DEBUG=true');
                 $_ENV['APP.DEBUG'] = 'true';
             }
-            $this->config->debug = true;
+            $this->app->config->debug = true;
         }
         return true;
     }
