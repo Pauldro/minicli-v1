@@ -16,7 +16,7 @@ class MissingEnvVarsException extends Exception {
     public function parseVarsFromValidationException(ValidationException $e) : void
     {
         $pieces = explode(':', $e->getMessage());
-        $msg = '.env required failure: ' . trim($pieces[1]);
+        $msg = trim($pieces[1]);
         $vars = [];
 
         foreach (explode(',', $msg) as $part) {
